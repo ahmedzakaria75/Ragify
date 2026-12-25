@@ -1,5 +1,7 @@
-from fastapi import FastAPI, APIRouter 
+from fastapi import FastAPI, APIRouter, Depends
 import os 
+from helpers.config import get_settings, Settings
+
 
 
 base_rotuer = APIRouter(
@@ -8,10 +10,13 @@ base_rotuer = APIRouter(
 )
 
 @base_rotuer.get("/")
-async def welcome():
-    app_name = os.getenv("APP_NAME")
-    app_version = os.getenv("APP_VERSION")
+async def welcome(app_settings: Settings= Depends(get_settings)):
+
+    app_name = app_settings.APP_NAME
+    app_version = app_settings.APP_VERSION
     return {
         "APP_NAME":app_name,
         "APP_VERSION":app_version
     }
+
+
