@@ -34,7 +34,7 @@ async def upload_data(project_id : str , file:UploadFile,
     # find project path if exist download it chunk by chunk 
     project_controller = ProjectController()
     project_dir_path = project_controller.get_file_path(project_id=project_id)
-    file_path = datacontroller.generate_uniqie_filename(orig_file_name=file.filename,project_id=project_id)
+    file_path , file_id= datacontroller.generate_uniqie_filepath(orig_file_name=file.filename,project_id=project_id)
 
     try:
         async with aiofiles.open(file_path, mode='wb') as f:
@@ -53,7 +53,8 @@ async def upload_data(project_id : str , file:UploadFile,
 
     return JSONResponse(
         content={
-            "signal": ResponseSignal.FILE_UPLOADED_SUCCESS.value
+            "signal": ResponseSignal.FILE_UPLOADED_SUCCESS.value,
+            "file_id" : file_id
         }
     )
 
