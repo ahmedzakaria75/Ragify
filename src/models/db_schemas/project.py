@@ -6,13 +6,13 @@ from bson import ObjectId
 
 class Project(BaseModel):
 
-    _id : Optional[ObjectId] = None 
-    project_id : str = Field(..., min_length=1)
+    id: Optional[ObjectId] = Field(None, alias="_id")
+    project_id: str = Field(..., min_length=1)
 
     @field_validator("project_id")
     @classmethod
     def validate_project_id(cls, value):
-        if not value.isalphanum():
+        if not value.isalnum():
             raise ValueError("project_id must be alphanumeric")
 
         return value 

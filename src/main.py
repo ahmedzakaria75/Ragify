@@ -6,7 +6,6 @@ from routes import base, data
 from pymongo import AsyncMongoClient
 from helpers.config import get_settings
 
-app=FastAPI()
 
 @asynccontextmanager
 async def lifespan(app:FastAPI):
@@ -20,6 +19,7 @@ async def lifespan(app:FastAPI):
     await app.mongo_conn_close() 
     
 
+app=FastAPI(lifespan=lifespan)
 
 app.include_router(base.base_rotuer)
 app.include_router(data.data_rotuer)

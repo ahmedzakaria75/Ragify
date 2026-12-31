@@ -1,7 +1,7 @@
 from helpers.config import get_settings, Settings
 import os 
 from .ProjectController import ProjectController
-from models import ProcessRequest 
+from models.enums import ProcessRequest 
 from langchain_community.document_loaders import TextLoader, PyPDFLoader 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 

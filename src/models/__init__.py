@@ -1,2 +1,2 @@
-from .enums.ResponseEnums import ResponseSignal 
-from .enums.ProcessRequest import ProcessRequest 
+from .ChunkModel import ChunkModel
+from .ProjectModel import ProjectModel
