@@ -57,3 +57,12 @@ class ProjectModel(BaseDataModel):
         return projects  # - Receiving data from MongoDB: Project(**record)
         #When data comes back from MongoDB, we use Pydantic as a structured wrapper (cover) around the dictionary
 
+
+
+
+
+# 1\. **Insert:** Use the Pydantic schema to validate the fields and data types before saving the record in MongoDB.
+
+# 2\. **Search:** Use the `project_id` directly to find the record without needing the complete schema.
+
+# 3\. **Return:** Convert the retrieved dictionary into a Pydantic model to validate its structure and data types.
